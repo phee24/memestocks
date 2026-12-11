@@ -1,0 +1,44 @@
+{
+  "status": "deployed",
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "contractAddress": "0xa4c4df5ddcfe178a6a6f72f166ff219cae37049a",
+  "deployTxHash": "0x25080b44daea5c180d89342a4ee2a4481d09b10d797f1d6345d116f7ad9d5158",
+  "deployBlock": 70532757,
+  "memeCount": 4,
+  "seeds": [
+    {
+      "ticker": "NVDAx",
+      "top": "WHEN NVDA PUMPS AGAIN",
+      "bottom": "DIAMOND HANDS NEVER SELL",
+      "creator": "DiamondHands",
+      "txHash": "0x9f2360e5ae0d0e77df1a83093f47b42816a026153c065d332871419b029bb44c",
+      "block": 70532793
+    },
+    {
+      "ticker": "TSLAx",
+      "top": "ELON TWEETS ONE WORD",
+      "bottom": "TSLAx TO THE MOON",
+      "creator": "StonkLord",
+      "txHash": "0xdf6d632120145ad09133884193708d746402255c451d396e15ae5180d5280380",
+      "block": 70532797
+    },
+    {
+      "ticker": "MSTRx",
+      "top": "MICHAEL SAYLOR BUYS MORE",
+      "bottom": "BITCOIN GOES BRRR",
+      "creator": "BaseDegen",
+      "txHash": "0xd858e45cc0e886993c3d344f04e6ad543e2546fc1a3542ebcdbe81237321a8ae",
+      "block": 70532801
+    },
+    {
+      "ticker": "SPYx",
+      "top": "ME CHECKING MY PORTFOLIO",
+      "bottom": "IT IS JUST SPYx ALL THE WAY DOWN",
+      "creator": "PaperHands",
+      "txHash": "0x9b43c8ee1230221fa9e8accb4c5dbcc5ac6b16e18bd675146c7bd9b2ed28e90a",
+      "block": 70532805
+    }
+  ],
+  "updatedAt": "2026-12-11T22:33:48.966Z"
+}

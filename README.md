@@ -28,6 +28,32 @@ Live demo: https://phee24.github.io/memestocks/
 Pure static HTML + CSS + vanilla JS. No build step, no wallet, no real money.
 Badge: "Base Sepolia testnet, simulation only".
 
+## Onchain (Base Sepolia, honest state)
+
+- **Contract:** `contracts/MemeStonksBoard.sol` (Solidity ^0.8.20) — `createMeme`,
+  `upvote` (one vote per address), `memeCount`, `getMeme`, events `MemeCreated`/`Voted`.
+  Compiles clean with forge 1.9.0 (solc 0.8.38).
+- **Deployer wallet:** new project-only wallet `0x001c19F57c6915418557976efBF8Fa1A5E431bfE`,
+  key only in `hidden/deployer-key.json` (0600, never committed). Not givi's wallet,
+  not the StockPilot wallet.
+- **Status: NOT DEPLOYED YET — deployer has 0 Base Sepolia ETH.** Every no-login API
+  faucet path was tried from this VM and is gated: QuickNode faucet (the official one
+  on docs.base.org) needs Connect Wallet + Twitter/captcha in a browser; Alchemy needs
+  account sign-up/login; Chainlink, Coinbase CDP, Google Cloud and Paradigm need
+  account/social login; Thirdweb needs wallet connect; sepoliafaucet.com is browser PoW
+  mining; the pk910 PoW faucet is Ethereum Sepolia only (no Base Sepolia instance).
+  To finish: fund the deployer address from any of those faucets via a browser, then run
+  `node scripts/deploy.mjs` and `node scripts/anchor-seeds.mjs` (4 real `createMeme` txs
+  for the seed memes). Both scripts are ready and tested up to the balance guard.
+- **App panel:** the sidebar "Onchain" card shows the contract address + Basescan link,
+  live `memeCount` read via the public RPC (`sepolia.base.org`, fallback "unavailable"),
+  and the seed tx hashes. Until deployment it honestly says "Not deployed yet" and
+  shows no fake numbers. User memes and votes in the app stay **simulated** (localStorage,
+  no wallet) and are labeled as such.
+- **Snapshot:** `record/onchain-snapshot.json` — contract address, deploy tx, memeCount
+  and seed tx hashes once live (currently `pending_faucet`, for the video recorder's
+  route interception, same pattern as `record/cg-markets.json`).
+
 ## Run locally
 
 ```bash

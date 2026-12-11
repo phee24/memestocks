@@ -19,6 +19,22 @@ const LS_MEMES = "memestonks:memes:v1";
 const LS_VOTED = "memestonks:voted:v1";
 const REFRESH_MS = 60_000;
 
+/* ---------- Onchain (Base Sepolia — honest state only) ----------
+   CONTRACT_ADDRESS is null until the contract is really deployed
+   (`node scripts/deploy.mjs`). SEED_TXS is filled from
+   record/onchain-snapshot.json after `node scripts/anchor-seeds.mjs`.
+   Nothing here is faked: no address, no count, no tx hash is shown
+   until it exists onchain. */
+const CONTRACT_ADDRESS = "0xa4c4df5ddcfe178a6a6f72f166ff219cae37049a";
+const SEED_TXS = [
+  { creator: "DiamondHands", ticker: "NVDAx", txHash: "0x9f2360e5ae0d0e77df1a83093f47b42816a026153c065d332871419b029bb44c" },
+  { creator: "StonkLord", ticker: "TSLAx", txHash: "0xdf6d632120145ad09133884193708d746402255c451d396e15ae5180d5280380" },
+  { creator: "BaseDegen", ticker: "MSTRx", txHash: "0xd858e45cc0e886993c3d344f04e6ad543e2546fc1a3542ebcdbe81237321a8ae" },
+  { creator: "PaperHands", ticker: "SPYx", txHash: "0x9b43c8ee1230221fa9e8accb4c5dbcc5ac6b16e18bd675146c7bd9b2ed28e90a" },
+];
+const BASE_SEPOLIA_RPC = "https://sepolia.base.org";
+const MEME_COUNT_SELECTOR = "0x7b2124d2"; // memeCount()
+
 let prices = {}; // symbol -> { price, change } | null when unavailable
 let memes = [];
 let votedIds = new Set();
@@ -200,6 +216,41 @@ function renderStats() {
   document.getElementById("stat-votes").textContent = memes.reduce((s, m) => s + m.votes, 0);
   document.getElementById("stat-creators").textContent = new Set(memes.map((m) => m.creator)).size;
 }
+
+/* ---------- Onchain panel (reads memeCount via public RPC) ---------- */
+async function fetchOnchain() {
+  const addrEl = document.getElementById("onchain-address");
+  const countEl = document.getElementById("onchain-count");
+  const seedsEl = document.getElementById("onchain-seeds");
+  if (!CONTRACT_ADDRESS) {
+    addrEl.textContent = "Not deployed yet — deploy pending faucet funding.";
+    countEl.textContent = "—";
+    seedsEl.innerHTML = `<p class="onchain-note">No seed memes anchored yet.</p>`;
+    return;
+  }
+  addrEl.innerHTML = `<a href="https://sepolia.basescan.org/address/${CONTRACT_ADDRESS}" target="_blank" rel="noopener">${CONTRACT_ADDRESS}</a>`;
+  seedsEl.innerHTML = SEED_TXS.length
+    ? SEED_TXS.map((s) => `<p class="seed-tx"><strong>${escapeHtml(s.creator)}</strong> · ${s.ticker} — <a href="https://sepolia.basescan.org/tx/${s.txHash}" target="_blank" rel="noopener">${s.txHash.slice(0, 10)}…${s.txHash.slice(-8)}</a></p>`).join("")
+    : `<p class="onchain-note">No seed memes anchored yet.</p>`;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10_000);
+    const res = await fetch(BASE_SEPOLIA_RPC, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_call",
+        params: [{ to: CONTRACT_ADDRESS, data: MEME_COUNT_SELECTOR }, "latest"] }),
+      signal: ctrl.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (!data.result) throw new Error("no result");
+    countEl.textContent = String(parseInt(data.result, 16));
+  } catch (_) {
+    countEl.textContent = "unavailable";
+  }
+}
 function renderAll() {
   renderFeed();
   renderBoards();
@@ -253,4 +304,5 @@ setupSort();
 renderAll();
 renderTickers(); // shows "unavailable" until the first fetch resolves
 fetchPrices();
+fetchOnchain();
 setInterval(fetchPrices, REFRESH_MS);

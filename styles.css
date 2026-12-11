@@ -292,6 +292,16 @@ input:focus, select:focus { outline: 2px solid var(--accent-2); border-color: va
 .about-card p:last-child { margin-bottom: 0; }
 .about-card strong { color: var(--text); }
 
+/* ---------- Onchain panel ---------- */
+.onchain-line { font-size: .9rem; margin: 0 0 8px; overflow-wrap: break-word; }
+.onchain-line span { font-variant-numeric: tabular-nums; }
+.onchain-line a, .seed-tx a { color: var(--accent-2); text-decoration: none; overflow-wrap: break-word; }
+.onchain-line a:hover, .seed-tx a:hover { text-decoration: underline; }
+.seed-tx { font-size: .82rem; margin: 0 0 6px; color: var(--muted); }
+.seed-tx strong { color: var(--text); }
+.onchain-note { color: var(--muted); font-size: .85rem; line-height: 1.55; margin: 10px 0 0; }
+.onchain-note strong { color: var(--text); }
+
 footer {
   text-align: center;
   color: var(--muted);
