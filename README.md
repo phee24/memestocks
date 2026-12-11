@@ -4,6 +4,8 @@ Community hub for tokenized stocks on **Base Sepolia** (simulation only). Part o
 Base Stocks Maxxing hackathon — **Meme and Community Economies** track.
 
 Live demo: https://phee24.github.io/memestocks/
+Demo video: `memestocks-demo.mp4` (1:40, 1280x720, live app + English voiceover).
+Repo: https://github.com/phee24/memestocks
 
 ## What it does
 
@@ -36,23 +38,22 @@ Badge: "Base Sepolia testnet, simulation only".
 - **Deployer wallet:** new project-only wallet `0x001c19F57c6915418557976efBF8Fa1A5E431bfE`,
   key only in `hidden/deployer-key.json` (0600, never committed). Not givi's wallet,
   not the StockPilot wallet.
-- **Status: NOT DEPLOYED YET — deployer has 0 Base Sepolia ETH.** Every no-login API
-  faucet path was tried from this VM and is gated: QuickNode faucet (the official one
-  on docs.base.org) needs Connect Wallet + Twitter/captcha in a browser; Alchemy needs
-  account sign-up/login; Chainlink, Coinbase CDP, Google Cloud and Paradigm need
-  account/social login; Thirdweb needs wallet connect; sepoliafaucet.com is browser PoW
-  mining; the pk910 PoW faucet is Ethereum Sepolia only (no Base Sepolia instance).
-  To finish: fund the deployer address from any of those faucets via a browser, then run
-  `node scripts/deploy.mjs` and `node scripts/anchor-seeds.mjs` (4 real `createMeme` txs
-  for the seed memes). Both scripts are ready and tested up to the balance guard.
+- **Status: DEPLOYED 12 Dec 2026.** Contract `0xa4c4df5ddcfe178a6a6f72f166ff219cae37049a`,
+  deploy tx `0x25080b44daea5c180d89342a4ee2a4481d09b10d797f1d6345d116f7ad9d5158`,
+  block 70532757. The deployer was funded with 0.005 ETH Base Sepolia from the
+  StockSentinel project wallet (tx `0x95bb9e606a67cf3d62ddd31060b2d0462d02fe15407e6aca7eb479c97a6e1f99`),
+  not from a faucet and not from givi's wallet.
+- **Seed memes anchored onchain (4 real `createMeme` txs, `memeCount` = 4):**
+  NVDAx/DiamondHands `0x9f2360e5ae0d0e77df1a83093f47b42816a026153c065d332871419b029bb44c`,
+  TSLAx/StonkLord `0xdf6d632120145ad09133884193708d746402255c451d396e15ae5180d5280380`,
+  MSTRx/BaseDegen `0xd858e45cc0e886993c3d344f04e6ad543e2546fc1a3542ebcdbe81237321a8ae`,
+  SPYx/PaperHands `0x9b43c8ee1230221fa9e8accb4c5dbcc5ac6b16e18bd675146c7bd9b2ed28e90a`.
 - **App panel:** the sidebar "Onchain" card shows the contract address + Basescan link,
   live `memeCount` read via the public RPC (`sepolia.base.org`, fallback "unavailable"),
-  and the seed tx hashes. Until deployment it honestly says "Not deployed yet" and
-  shows no fake numbers. User memes and votes in the app stay **simulated** (localStorage,
+  and the seed tx hashes. User memes and votes in the app stay **simulated** (localStorage,
   no wallet) and are labeled as such.
 - **Snapshot:** `record/onchain-snapshot.json` — contract address, deploy tx, memeCount
-  and seed tx hashes once live (currently `pending_faucet`, for the video recorder's
-  route interception, same pattern as `record/cg-markets.json`).
+  and seed tx hashes (status `deployed`).
 
 ## Run locally
 
