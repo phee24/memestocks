@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemeStonks — Base Stocks Maxxing</title>
+<meta name="description" content="MemeStonks: community hub for tokenized stocks on Base Sepolia. Meme and community economies, simulation only.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">📈</span>
+    <div>
+      <h1>MemeStonks</h1>
+      <p class="tagline">Meme &amp; Community Economies for Tokenized Stocks</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge badge-testnet">Base Sepolia testnet &middot; simulation only</span>
+    <span class="badge badge-live" id="api-status">● prices loading…</span>
+  </div>
+</header>
+
+<section class="ticker-bar" id="ticker-bar" aria-label="Live xStock prices">
+  <!-- Tickers rendered by app.js from the CoinGecko API. No hardcoded prices. -->
+</section>
+
+<main class="layout">
+  <section class="feed-col">
+    <div class="card creator-card">
+      <h2>Create a Meme</h2>
+      <form id="meme-form">
+        <div class="form-row">
+          <label>Ticker
+            <select id="meme-ticker" required>
+              <option value="NVDAx">NVDAx — Nvidia</option>
+              <option value="TSLAx">TSLAx — Tesla</option>
+              <option value="AAPLx">AAPLx — Apple</option>
+              <option value="MSTRx">MSTRx — MicroStrategy</option>
+              <option value="SPYx">SPYx — S&amp;P 500</option>
+            </select>
+          </label>
+          <label>Creator name
+            <input id="meme-creator" type="text" maxlength="24" placeholder="e.g. DiamondHands" required>
+          </label>
+        </div>
+        <label>Top text
+          <input id="meme-top" type="text" maxlength="60" placeholder="WHEN NVDA PUMPS AGAIN" required>
+        </label>
+        <label>Bottom text
+          <input id="meme-bottom" type="text" maxlength="60" placeholder="HODL TO THE MOON" required>
+        </label>
+        <button type="submit" class="btn-primary">Post Meme 🚀</button>
+        <p class="form-note">Memes are stored only in your browser (localStorage). No wallet, no real money.</p>
+      </form>
+    </div>
+
+    <div class="feed-header">
+      <h2>Community Meme Feed</h2>
+      <div class="sort-toggle" role="tablist" aria-label="Sort memes">
+        <button id="sort-top" class="sort-btn active" role="tab" aria-selected="true">🔥 Top</button>
+        <button id="sort-new" class="sort-btn" role="tab" aria-selected="false">🆕 New</button>
+      </div>
+    </div>
+    <div id="meme-feed" class="feed"></div>
+  </section>
+
+  <aside class="side-col">
+    <div class="card stats-card">
+      <h2>Community Stats</h2>
+      <div class="stats-grid">
+        <div class="stat"><span class="stat-num" id="stat-memes">0</span><span class="stat-label">Memes</span></div>
+        <div class="stat"><span class="stat-num" id="stat-votes">0</span><span class="stat-label">Total votes</span></div>
+        <div class="stat"><span class="stat-num" id="stat-creators">0</span><span class="stat-label">Creators</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏆 Top Memes</h2>
+      <table class="board" id="board-memes">
+        <thead><tr><th>#</th><th>Meme</th><th>Votes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>👑 Top Creators</h2>
+      <table class="board" id="board-creators">
+        <thead><tr><th>#</th><th>Creator</th><th>Votes</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card about-card">
+      <h2>About</h2>
+      <p>MemeStonks is a community hub for tokenized stocks (xStocks) on <strong>Base Sepolia</strong>. Prices come live from the CoinGecko public API. If the API is unreachable, prices show as <em>unavailable</em> — never faked.</p>
+      <p>Built for the <strong>Base Stocks Maxxing</strong> hackathon — Meme and Community Economies track. Simulation only, no wallet, no real money.</p>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <p>MemeStonks · Base Sepolia testnet · simulation only · Prices: CoinGecko public API · Data stored locally in your browser</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
